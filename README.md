@@ -118,32 +118,7 @@ python3 scripts/ik_solver.py     # x, y, z [m] 입력. x ≥ 0 이면 왼팔, �
 
 ---
 
-## 5. 알려진 문제·빠진 것
+## 5. 문제
 
-**설정과 URDF의 일치 여부**
-
-- `src/` 설정과 URDF는 맞는다: 관절 이름, `$(find smart)`, `exec_depend smart` 모두 확인함.
-- 바퀴 관절은 ros2_control에 없고, SRDF가 `world → base_link`를 고정한다. 그래서 MoveIt 데모에서 베이스는 움직이지 않는다.
-- `dual_arm`은 끝점이 두 개인 그룹이라 KDL IK가 풀지 못한다. 관절공간 목표(`angle_solver.py`)에만 쓴다. 05-31 오후 설정에서는 이 IK 항목을 지웠다.
-- `0529` 사본: URDF에서 `D435i_joint`를 fixed로 바꿨지만 `smart.ros2_control.xacro`에는 아직 들어 있다. pick_ik 패키지도 따로 필요하다.
-- `smart_last_last`: `D435i_joint`가 한계 없는 continuous다.
-- `smart_lidar_prt`: `resource/`와 파이썬 패키지 폴더가 없어 빌드되지 않는다.
-
-**패키지와 런치**
-
-- `smart/launch/launch.py`가 찾는 `rviz/view.rviz`가 없다. RViz는 기본 설정으로 뜬다.
-- `gz_simulator_launch.py`: `robot.sdf`에 차동구동·ros2_control 플러그인이 없어서 Gazebo에서는 모델이 보이기만 한다. `urdf_file` 기본값 `assembly_robot.urdf`는 없는 파일이지만 쓰이지 않는다.
-- `smart/package.xml`, `setup.py`의 maintainer와 description은 URDF→ROS 2 변환 템플릿 기본값 그대로다. URDF 머리 주석의 이메일은 SolidWorks 변환기 기본 문구다.
-- 충돌 메시가 시각 메시와 같은 고해상도 STL이라 충돌 검사가 느릴 수 있다 (손목 링크3 1.4 MB).
-- URDF의 effort·velocity는 1로 둔 값이다. `joint_limits.yaml`은 5 rad/s, 기본 스케일은 0.1이고, 스크립트는 스케일 1.0으로 요청한다.
-
-**스크립트**
-
-- 절대경로나 IP는 없다.
-- 박스 위치·크기(`collis.py`), 준비 자세(`angle_solver.py`), 직선 이동 순서·거리(`ik_solver_node.py`)는 코드에 고정돼 있다.
-
-**이 저장소에 없는 것**
-
-- 실제 대회 통합 코드 (비전, FabGuard 앱, 주행, 실기 드라이버): 팀원 담당
-- 그리퍼, 대회 이후 수정분 (카메라 TF 프레임, Gazebo ros2_control, TRAC-IK)
-- SolidWorks 원본
+본 자료들은 대회가 모두 끝난후 한번에 업로드한 자료로 대회중 임시로 교체하거나 고정시켜둔 값들이 적용되어있다.
+또한 개인 작업한 자료들이기 때문에 팀원들이 작업한 연계 자료들은 빠져있다.
