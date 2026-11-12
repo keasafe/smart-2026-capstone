@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="smart_lidar">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.279160711190027 -7.48147382640822E-05 0.723527362029785"
+        rpy="0 0 0" />
+      <mass
+        value="22.2786597433307" />
+      <inertia
+        ixx="0.45423820769482"
+        ixy="1.54946748281719E-05"
+        ixz="0.00742825148129821"
+        iyy="0.467113984140591"
+        iyz="7.63618574693404E-06"
+        izz="0.182803534419525" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://smart_lidar/meshes/visual/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://smart_lidar/meshes/visual/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="lidar_link">
+    <inertial>
+      <origin
+        xyz="-0.00829409957033963 -8.36519001229519E-16 0.010701142222791"
+        rpy="0 0 0" />
+      <mass
+        value="0.146695752131392" />
+      <inertia
+        ixx="6.22721120792818E-05"
+        ixy="-2.25276146869436E-19"
+        ixz="-1.88658076337421E-05"
+        iyy="0.000109673997590948"
+        iyz="-1.07615205797425E-19"
+        izz="0.000125682524275729" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://smart_lidar/meshes/visual/lidar_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://smart_lidar/meshes/visual/lidar_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lidar_joint"
+    type="fixed">
+    <origin
+      xyz="-0.032 0 0.156"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="lidar_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="left_link">
+    <inertial>
+      <origin
+        xyz="2.77555756156289E-16 0.0235000000000001 -2.77555756156289E-16"
+        rpy="0 0 0" />
+      <mass
+        value="1.27462152376014" />
+      <inertia
+        ixx="0.00374082490658472"
+        ixy="1.04158493304689E-19"
+        ixz="-8.89301876555548E-22"
+        iyy="0.00705158889265267"
+        iyz="-6.34607021376242E-20"
+        izz="0.00374082490658472" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://smart_lidar/meshes/visual/left_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.501960784313725 0.498039215686275 0.498039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://smart_lidar/meshes/visual/left_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_joint"
+    type="continuous">
+    <origin
+      xyz="-0.1235 0.145 0.093"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_link" />
+    <axis
+      xyz="0 -1 0" />
+  </joint>
+  <link
+    name="right_link">
+    <inertial>
+      <origin
+        xyz="3.46944695195361E-15 -0.0235000000000024 1.83186799063151E-15"
+        rpy="0 0 0" />
+      <mass
+        value="1.27462152376014" />
+      <inertia
+        ixx="0.00374082490658473"
+        ixy="1.14595755655065E-17"
+        ixz="1.92592994438724E-31"
+        iyy="0.00705158889265269"
+        iyz="6.91234254504065E-17"
+        izz="0.00374082490658473" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://smart_lidar/meshes/visual/right_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.501960784313725 0.498039215686275 0.498039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://smart_lidar/meshes/visual/right_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_joint"
+    type="continuous">
+    <origin
+      xyz="-0.1235 -0.145 0.093"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+</robot>

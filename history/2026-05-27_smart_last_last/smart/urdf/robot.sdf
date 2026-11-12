@@ -1,0 +1,1048 @@
+<sdf version="1.7">
+  <model name="smart">
+    <link name="base_link">
+      <inertial>
+        <pose>-5.6e-05 0.176475 -0.260501 0 -0 0</pose>
+        <mass>2.83985</mass>
+        <inertia>
+          <ixx>0.0899869</ixx>
+          <ixy>1.20435e-05</ixy>
+          <ixz>-9.33087e-06</ixz>
+          <iyy>0.123454</iyy>
+          <iyz>0.00831073</iyz>
+          <izz>0.0779291</izz>
+        </inertia>
+      </inertial>
+      <collision name="base_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/base_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="base_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/base_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="left_joint" type="revolute">
+      <pose relative_to="base_link">0.145 0.1235 0.093 -1.5708 1.5691 1.5708</pose>
+      <parent>base_link</parent>
+      <child>left_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="left_link">
+      <pose relative_to="left_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 -0.0235 0 -0 0</pose>
+        <mass>1.27462</mass>
+        <inertia>
+          <ixx>0.00374082</ixx>
+          <ixy>0</ixy>
+          <ixz>8.55641e-19</ixz>
+          <iyy>0.00374082</iyy>
+          <iyz>-1.02668e-19</iyz>
+          <izz>0.00705159</izz>
+        </inertia>
+      </inertial>
+      <collision name="left_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/left_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="left_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/left_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="lidar_joint" type="fixed">
+      <pose relative_to="base_link">0 0.032 0.156 3.14159 -0 -1.5708</pose>
+      <parent>base_link</parent>
+      <child>lidar_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="lidar_link">
+      <pose relative_to="lidar_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.008294 0 -0.010701 0 -0 0</pose>
+        <mass>0.146696</mass>
+        <inertia>
+          <ixx>6.22721e-05</ixx>
+          <ixy>2.24694e-19</ixy>
+          <ixz>1.88658e-05</ixz>
+          <iyy>0.000109674</iyy>
+          <iyz>-1.09131e-19</iyz>
+          <izz>0.000125683</izz>
+        </inertia>
+      </inertial>
+      <collision name="lidar_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/lidar_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="lidar_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/lidar_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="right_joint" type="revolute">
+      <pose relative_to="base_link">-0.145 0.1235 0.093 -1.5708 -0 -1.5708</pose>
+      <parent>base_link</parent>
+      <child>right_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="right_link">
+      <pose relative_to="right_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 -0 -0.0235 0 -0 0</pose>
+        <mass>1.27462</mass>
+        <inertia>
+          <ixx>0.00374082</ixx>
+          <ixy>-1.94877e-31</ixy>
+          <ixz>1.14596e-17</ixz>
+          <iyy>0.00374082</iyy>
+          <iyz>-7.00423e-17</iyz>
+          <izz>0.00705159</izz>
+        </inertia>
+      </inertial>
+      <collision name="right_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/right_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="right_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/right_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="spine_joint" type="prismatic">
+      <pose relative_to="base_link">-0.00015 0.282 0.1355 1.5708 -0 0</pose>
+      <parent>base_link</parent>
+      <child>spine_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.25</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="spine_link">
+      <pose relative_to="spine_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0 0.554714 -0.001102 0 -0 0</pose>
+        <mass>9.36964</mass>
+        <inertia>
+          <ixx>0.352424</ixx>
+          <ixy>-2.57232e-16</ixy>
+          <ixz>-7.10632e-17</ixz>
+          <iyy>0.0376412</iyy>
+          <iyz>-0.00146007</iyz>
+          <izz>0.349468</izz>
+        </inertia>
+      </inertial>
+      <collision name="spine_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/spine_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="spine_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/spine_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="L_shoulder_joint1" type="revolute">
+      <pose relative_to="spine_link">0.057382 0.70494 0.02 -2.87823 1.57079 -3.14159</pose>
+      <parent>spine_link</parent>
+      <child>L_shoulder_link1</child>
+      <axis>
+        <xyz>0 0.5027 0.86446</xyz>
+        <limit>
+          <lower>-3.1416</lower>
+          <upper>1.57</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="L_shoulder_link1">
+      <pose relative_to="L_shoulder_joint1">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.073611 0.068551 0.117883 0 -0 0</pose>
+        <mass>0.811014</mass>
+        <inertia>
+          <ixx>0.00217478</ixx>
+          <ixy>-0.000519613</ixy>
+          <ixz>-0.000893543</ixz>
+          <iyy>0.00282404</iyy>
+          <iyz>-0.000643308</iyz>
+          <izz>0.00209189</izz>
+        </inertia>
+      </inertial>
+      <collision name="L_shoulder_link1_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_shoulder_link1.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="L_shoulder_link1_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_shoulder_link1.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="L_shoulder_joint2" type="revolute">
+      <pose relative_to="L_shoulder_link1">0 0.083134 0.14296 -1.5708 -1.3074 1.5708</pose>
+      <parent>L_shoulder_link1</parent>
+      <child>L_shoulder_link2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.3962</lower>
+          <upper>3.1416</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="L_shoulder_link2">
+      <pose relative_to="L_shoulder_joint2">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0 0.005851 0.013852 0 -0 0</pose>
+        <mass>0.612989</mass>
+        <inertia>
+          <ixx>0.00106391</ixx>
+          <ixy>1.099e-20</ixy>
+          <ixz>-1.14698e-20</ixz>
+          <iyy>0.00102745</iyy>
+          <iyz>-4.92704e-05</iyz>
+          <izz>0.0006473</izz>
+        </inertia>
+      </inertial>
+      <collision name="L_shoulder_link2_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_shoulder_link2.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="L_shoulder_link2_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_shoulder_link2.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="L_elbow_joint" type="revolute">
+      <pose relative_to="L_shoulder_link2">0 -0.0142 0.02759 -1.57079 1.57079 3.14159</pose>
+      <parent>L_shoulder_link2</parent>
+      <child>L_elbow_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.047</lower>
+          <upper>1.047</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="L_elbow_link">
+      <pose relative_to="L_elbow_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0.019446 0.120802 0 -0 0</pose>
+        <mass>0.548696</mass>
+        <inertia>
+          <ixx>0.00204517</ixx>
+          <ixy>8.08535e-20</ixy>
+          <ixz>2.71456e-19</ixz>
+          <iyy>0.00185536</iyy>
+          <iyz>-0.000454709</iyz>
+          <izz>0.00048838</izz>
+        </inertia>
+      </inertial>
+      <collision name="L_elbow_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_elbow_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="L_elbow_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_elbow_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="L_arm_joint" type="revolute">
+      <pose relative_to="L_elbow_link">0 0 0.16339 -3.14159 0 -1.5708</pose>
+      <parent>L_elbow_link</parent>
+      <child>L_arm_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.0001</lower>
+          <upper>2.2689</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="L_arm_link">
+      <pose relative_to="L_arm_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.003002 0 -0.064143 0 -0 0</pose>
+        <mass>0.334015</mass>
+        <inertia>
+          <ixx>0.000853355</ixx>
+          <ixy>-2.84105e-22</ixy>
+          <ixz>-5.92335e-05</ixz>
+          <iyy>0.000825423</iyy>
+          <iyz>1.55511e-20</iyz>
+          <izz>0.000145418</izz>
+        </inertia>
+      </inertial>
+      <collision name="L_arm_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_arm_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="L_arm_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_arm_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="L_wrist_joint1" type="revolute">
+      <pose relative_to="L_arm_link">0.0001 0 -0.132 -1.57079 -1.57079 -3.14159</pose>
+      <parent>L_arm_link</parent>
+      <child>L_wrist_link1</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-2.2689</lower>
+          <upper>2.2689</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="L_wrist_link1">
+      <pose relative_to="L_wrist_joint1">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.0275 -0.001066 0.001875 0 -0 0</pose>
+        <mass>0.0321429</mass>
+        <inertia>
+          <ixx>8.19607e-06</ixx>
+          <ixy>-1.35261e-07</ixy>
+          <ixz>5.46525e-07</ixz>
+          <iyy>2.09881e-05</iyy>
+          <iyz>-6.27899e-08</iyz>
+          <izz>2.42735e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="L_wrist_link1_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_wrist_link1.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="L_wrist_link1_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_wrist_link1.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="L_wrist_joint2" type="revolute">
+      <pose relative_to="L_wrist_link1">-0.047 0 -0.00125 -3.14159 0 0</pose>
+      <parent>L_wrist_link1</parent>
+      <child>L_wrist_link2</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="L_wrist_link2">
+      <pose relative_to="L_wrist_joint2">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.034875 0.00279 0.000106 0 -0 0</pose>
+        <mass>0.0374901</mass>
+        <inertia>
+          <ixx>1.91746e-05</ixx>
+          <ixy>-2.27404e-06</ixy>
+          <ixz>7.24484e-07</ixz>
+          <iyy>2.64308e-05</iyy>
+          <iyz>1.21222e-08</iyz>
+          <izz>3.96185e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="L_wrist_link2_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_wrist_link2.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="L_wrist_link2_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_wrist_link2.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="L_wrist_joint3" type="revolute">
+      <pose relative_to="L_wrist_link2">-0.0755 -0.00025 0 0 -0 0</pose>
+      <parent>L_wrist_link2</parent>
+      <child>L_wrist_link3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="L_wrist_link3">
+      <pose relative_to="L_wrist_joint3">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.13971 -0.002763 0.009841 0 -0 0</pose>
+        <mass>0.321251</mass>
+        <inertia>
+          <ixx>8.75395e-05</ixx>
+          <ixy>3.32729e-07</ixy>
+          <ixz>2.93604e-06</ixz>
+          <iyy>0.000125333</iyy>
+          <iyz>1.30807e-07</iyz>
+          <izz>6.91137e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="L_wrist_link3_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_wrist_link3.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="L_wrist_link3_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/L_wrist_link3.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="R_shoulder_joint1" type="revolute">
+      <pose relative_to="spine_link">-0.092467 0.7144 0.02 -0.263393 1.57079 3.14159</pose>
+      <parent>spine_link</parent>
+      <child>R_shoulder_link1</child>
+      <axis>
+        <xyz>0 0.5027 -0.86446</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>3.1416</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="R_shoulder_link1">
+      <pose relative_to="R_shoulder_joint1">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.073611 -0.050284 0.08647 0 -0 0</pose>
+        <mass>0.811014</mass>
+        <inertia>
+          <ixx>0.00217478</ixx>
+          <ixy>0.000519613</ixy>
+          <ixz>-0.000893543</ixz>
+          <iyy>0.00282404</iyy>
+          <iyz>0.000643308</iyz>
+          <izz>0.00209189</izz>
+        </inertia>
+      </inertial>
+      <collision name="R_shoulder_link1_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_shoulder_link1.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="R_shoulder_link1_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_shoulder_link1.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="R_shoulder_joint2" type="revolute">
+      <pose relative_to="R_shoulder_link1">0 -0.064867 0.11155 -1.5708 1.3074 1.5708</pose>
+      <parent>R_shoulder_link1</parent>
+      <child>R_shoulder_link2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.1416</lower>
+          <upper>1.3962</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="R_shoulder_link2">
+      <pose relative_to="R_shoulder_joint2">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0.005851 0.013852 0 -0 0</pose>
+        <mass>0.612989</mass>
+        <inertia>
+          <ixx>0.00106391</ixx>
+          <ixy>7.38601e-22</ixy>
+          <ixz>-3.89962e-20</ixz>
+          <iyy>0.00102745</iyy>
+          <iyz>-4.92704e-05</iyz>
+          <izz>0.0006473</izz>
+        </inertia>
+      </inertial>
+      <collision name="R_shoulder_link2_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_shoulder_link2.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="R_shoulder_link2_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_shoulder_link2.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="R_elbow_joint" type="revolute">
+      <pose relative_to="R_shoulder_link2">0 -0.0142 0.02759 -1.57079 -1.57079 -3.14159</pose>
+      <parent>R_shoulder_link2</parent>
+      <child>R_elbow_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.047</lower>
+          <upper>1.047</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="R_elbow_link">
+      <pose relative_to="R_elbow_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0 0.019446 0.120802 0 -0 0</pose>
+        <mass>0.548696</mass>
+        <inertia>
+          <ixx>0.00204517</ixx>
+          <ixy>1.1778e-19</ixy>
+          <ixz>3.56422e-19</ixz>
+          <iyy>0.00185536</iyy>
+          <iyz>-0.000454709</iyz>
+          <izz>0.00048838</izz>
+        </inertia>
+      </inertial>
+      <collision name="R_elbow_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_elbow_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="R_elbow_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_elbow_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="R_arm_joint" type="revolute">
+      <pose relative_to="R_elbow_link">0 0 0.16339 -3.14159 0 -1.5708</pose>
+      <parent>R_elbow_link</parent>
+      <child>R_arm_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-2.2689</lower>
+          <upper>0.0001</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="R_arm_link">
+      <pose relative_to="R_arm_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.003002 -0 -0.064143 0 -0 0</pose>
+        <mass>0.334015</mass>
+        <inertia>
+          <ixx>0.000853355</ixx>
+          <ixy>-1.27874e-20</ixy>
+          <ixz>-5.92335e-05</ixz>
+          <iyy>0.000825423</iyy>
+          <iyz>-4.50427e-20</iyz>
+          <izz>0.000145418</izz>
+        </inertia>
+      </inertial>
+      <collision name="R_arm_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_arm_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="R_arm_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_arm_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="R_wrist_joint1" type="revolute">
+      <pose relative_to="R_arm_link">0.0001 0 -0.132 -1.57079 -1.57079 -3.14159</pose>
+      <parent>R_arm_link</parent>
+      <child>R_wrist_link1</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-2.2689</lower>
+          <upper>2.2689</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="R_wrist_link1">
+      <pose relative_to="R_wrist_joint1">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.0275 0.001066 0.001875 0 -0 0</pose>
+        <mass>0.0321429</mass>
+        <inertia>
+          <ixx>8.19607e-06</ixx>
+          <ixy>1.35261e-07</ixy>
+          <ixz>5.46525e-07</ixz>
+          <iyy>2.09881e-05</iyy>
+          <iyz>6.27899e-08</iyz>
+          <izz>2.42735e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="R_wrist_link1_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_wrist_link1.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="R_wrist_link1_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_wrist_link1.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="R_wrist_joint2" type="revolute">
+      <pose relative_to="R_wrist_link1">-0.047 0 -0.00125 0 -0 0</pose>
+      <parent>R_wrist_link1</parent>
+      <child>R_wrist_link2</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="R_wrist_link2">
+      <pose relative_to="R_wrist_joint2">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.034875 0.00279 -0.000106 0 -0 0</pose>
+        <mass>0.0374903</mass>
+        <inertia>
+          <ixx>1.91746e-05</ixx>
+          <ixy>-2.27404e-06</ixy>
+          <ixz>-7.24489e-07</ixz>
+          <iyy>2.64308e-05</iyy>
+          <iyz>-1.21223e-08</iyz>
+          <izz>3.96185e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="R_wrist_link2_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_wrist_link2.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="R_wrist_link2_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_wrist_link2.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="R_wrist_joint3" type="revolute">
+      <pose relative_to="R_wrist_link2">-0.0755 -0.00025 0 -3.14159 0 0</pose>
+      <parent>R_wrist_link2</parent>
+      <child>R_wrist_link3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="R_wrist_link3">
+      <pose relative_to="R_wrist_joint3">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.138901 0.0028 0.011201 0 -0 0</pose>
+        <mass>0.31284</mass>
+        <inertia>
+          <ixx>8.67006e-05</ixx>
+          <ixy>-3.29581e-07</ixy>
+          <ixz>2.93596e-06</ixz>
+          <iyy>0.000124665</iyy>
+          <iyz>-1.71487e-07</iyz>
+          <izz>6.85646e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="R_wrist_link3_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_wrist_link3.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="R_wrist_link3_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/R_wrist_link3.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="head_joint" type="revolute">
+      <pose relative_to="spine_link">0 0.791 -0.0285 3.14159 -0 -3.14159</pose>
+      <parent>spine_link</parent>
+      <child>head_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.047</lower>
+          <upper>1.047</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="head_link">
+      <pose relative_to="head_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0 0.102097 0.00458 0 -0 0</pose>
+        <mass>3.54359</mass>
+        <inertia>
+          <ixx>0.0139603</ixx>
+          <ixy>5.18996e-09</ixy>
+          <ixz>1.86329e-09</ixz>
+          <iyy>0.0112011</iyy>
+          <iyz>-0.000135198</iyz>
+          <izz>0.0152511</izz>
+        </inertia>
+      </inertial>
+      <collision name="head_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/head_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="head_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/head_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="D435i_joint" type="revolute">
+      <pose relative_to="head_link">0 0.20266 -0.0557 -2.7463 0 -3.14159</pose>
+      <parent>head_link</parent>
+      <child>D435i_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="D435i_link">
+      <pose relative_to="D435i_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.001104 0.008218 0.018826 0 -0 0</pose>
+        <mass>1.27601</mass>
+        <inertia>
+          <ixx>0.000115191</ixx>
+          <ixy>-3.80806e-08</ixy>
+          <ixz>1.1341e-05</ixz>
+          <iyy>0.000775469</iyy>
+          <iyz>2.07735e-07</iyz>
+          <izz>0.000768111</izz>
+        </inertia>
+      </inertial>
+      <collision name="D435i_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/D435i_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="D435i_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart/meshes/visual/D435i_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

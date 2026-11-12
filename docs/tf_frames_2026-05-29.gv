@@ -1,0 +1,27 @@
+digraph G {
+"world" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"L_wrist_link3" -> "L_end_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"L_wrist_link2" -> "L_wrist_link3"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"R_wrist_link3" -> "R_end_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"R_wrist_link2" -> "R_wrist_link3"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"base_link" -> "lidar_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"head_link" -> "D435i_link"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"spine_link" -> "head_link"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"L_elbow_link" -> "L_arm_link"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"L_shoulder_link2" -> "L_elbow_link"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"L_shoulder_link1" -> "L_shoulder_link2"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"spine_link" -> "L_shoulder_link1"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"base_link" -> "spine_link"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"L_arm_link" -> "L_wrist_link1"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"L_wrist_link1" -> "L_wrist_link2"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"R_elbow_link" -> "R_arm_link"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"R_shoulder_link2" -> "R_elbow_link"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"R_shoulder_link1" -> "R_shoulder_link2"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"spine_link" -> "R_shoulder_link1"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"R_arm_link" -> "R_wrist_link1"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+"R_wrist_link1" -> "R_wrist_link2"[label=" Broadcaster: default_authority\nAverage rate: 14.484\nBuffer length: 5.04\nMost recent transform: 1780041987.852744\nOldest transform: 1780041982.812715\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1780041987.8709848"[ shape=plaintext ] ;
+}->"world";
+}

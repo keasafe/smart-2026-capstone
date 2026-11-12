@@ -1,0 +1,183 @@
+<sdf version="1.7">
+  <model name="smart_lidar_prt">
+    <link name="base_link">
+      <inertial>
+        <pose>-0.281771 -0.000135 0.699989 0 -0 0</pose>
+        <mass>27.3748</mass>
+        <inertia>
+          <ixx>0.589551</ixx>
+          <ixy>7.0472e-06</ixy>
+          <ixz>0.00965304</ixz>
+          <iyy>0.607105</iyy>
+          <iyz>1.5446e-05</iyz>
+          <izz>0.236679</izz>
+        </inertia>
+      </inertial>
+      <collision name="base_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart_lidar_prt/meshes/visual/base_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="base_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart_lidar_prt/meshes/visual/base_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="left_joint" type="revolute">
+      <pose relative_to="base_link">-0.1235 0.145 0.093 0 -0 0</pose>
+      <parent>base_link</parent>
+      <child>left_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="left_link">
+      <pose relative_to="left_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0.0235 0 0 -0 0</pose>
+        <mass>1.27462</mass>
+        <inertia>
+          <ixx>0.00374082</ixx>
+          <ixy>-8.15885e-19</ixy>
+          <ixz>9.62965e-35</ixz>
+          <iyy>0.00705159</iyy>
+          <iyz>-1.1781e-19</iyz>
+          <izz>0.00374082</izz>
+        </inertia>
+      </inertial>
+      <collision name="left_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart_lidar_prt/meshes/visual/left_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="left_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart_lidar_prt/meshes/visual/left_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="lidar_joint" type="fixed">
+      <pose relative_to="base_link">-0.032 0 0.156 0 -0 0</pose>
+      <parent>base_link</parent>
+      <child>lidar_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="lidar_link">
+      <pose relative_to="lidar_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.008294 -0 0.010701 0 -0 0</pose>
+        <mass>0.146696</mass>
+        <inertia>
+          <ixx>6.22721e-05</ixx>
+          <ixy>1.85155e-19</ixy>
+          <ixz>-1.88658e-05</ixz>
+          <iyy>0.000109674</iyy>
+          <iyz>-1.74103e-20</iyz>
+          <izz>0.000125683</izz>
+        </inertia>
+      </inertial>
+      <collision name="lidar_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart_lidar_prt/meshes/visual/lidar_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="lidar_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart_lidar_prt/meshes/visual/lidar_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="right_joint" type="revolute">
+      <pose relative_to="base_link">-0.1235 -0.145 0.093 0 -0 0</pose>
+      <parent>base_link</parent>
+      <child>right_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="right_link">
+      <pose relative_to="right_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 -0.0235 0 0 -0 0</pose>
+        <mass>1.27462</mass>
+        <inertia>
+          <ixx>0.00374082</ixx>
+          <ixy>8.92354e-20</ixy>
+          <ixz>3.70818e-36</ixz>
+          <iyy>0.00705159</iyy>
+          <iyz>-8.32983e-36</iyz>
+          <izz>0.00374082</izz>
+        </inertia>
+      </inertial>
+      <collision name="right_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart_lidar_prt/meshes/visual/right_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="right_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://smart_lidar_prt/meshes/visual/right_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

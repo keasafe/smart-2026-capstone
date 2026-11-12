@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="linear">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.419478183422031 -0.266323051317211 0.321061030664502"
+        rpy="0 0 0" />
+      <mass
+        value="1.10263217704685" />
+      <inertia
+        ixx="0.0176038963820477"
+        ixy="8.56048252572907E-07"
+        ixz="2.50552601953681E-07"
+        iyy="0.000830372773005076"
+        iyz="0.000763535086300289"
+        izz="0.0178273714741435" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://linear/meshes/visual/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://linear/meshes/visual/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="linear_link">
+    <inertial>
+      <origin
+        xyz="5.55111512312578E-17 0.0052528856930853 -0.025"
+        rpy="0 0 0" />
+      <mass
+        value="0.135559347915808" />
+      <inertia
+        ixx="4.22786632528357E-05"
+        ixy="-1.04191669957179E-19"
+        ixz="-7.48470223539809E-22"
+        iyy="0.000101041176715029"
+        iyz="-2.94826423034241E-21"
+        izz="8.79164120134996E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://linear/meshes/visual/linear_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://linear/meshes/visual/linear_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="linear_joint"
+    type="prismatic">
+    <origin
+      xyz="0.4195 -0.3394 -0.3003"
+      rpy="0 0 -3.1405" />
+    <parent
+      link="base_link" />
+    <child
+      link="linear_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0.3"
+      effort="0"
+      velocity="0" />
+  </joint>
+</robot>

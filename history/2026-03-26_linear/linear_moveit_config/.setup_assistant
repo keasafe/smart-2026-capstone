@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: linear
+    relative_path: urdf/linear.urdf
+  srdf:
+    relative_path: config/linear.srdf
+  package_settings:
+    author_name: smart
+    author_email: sasa@gmiall.com
+    generated_timestamp: 1774517304
