@@ -8,7 +8,7 @@
 | 기간 | 2026-01 ~ 2026-06 |
 | 결과 | 최우수상 (2026-06-08) |
 | 팀 / 작품 | 팀 SMART · **FabGuard**: 반도체 장비 유지보수용 VLA 로봇 |
-| 이 저장소 | 로봇 "smart"의 URDF, MoveIt 2 설정, MoveGroup 구동 스크립트 (domon 담당 부분) |
+| 이 저장소 | 로봇 "smart"의 URDF, MoveIt 2 설정, MoveGroup 구동 스크립트 (개인 담당 부분) |
 
 한 줄 요약: 바퀴형 듀얼암 휴머노이드 smart를 URDF로 정리하고, MoveIt 2에서 7자유도 팔 두 개와 승강 몸통을 계획·구동하는 설정과 코드다.
 
@@ -28,7 +28,7 @@
 | 제어 | ros2_control `mock_components/GenericSystem` + JointTrajectoryController 4개 (`dual_arm`, `left_arm`, `right_arm`, `head_group`) + `joint_state_broadcaster` |
 | 시뮬레이션 | Gazebo(gz-sim)용 `robot.sdf`, `world/depot.sdf` (모델 표시용) |
 
-**내 역할 (domon): 모션 플래닝**
+**내 역할 (개인): 모션 플래닝**
 
 - SolidWorks에서 뽑은 URDF를 ROS 2 패키지로 정리하고 손으로 고침: 관절 type과 한계, 카메라 고정, 광학 프레임 추가
 - MoveIt Setup Assistant 설정: 플래닝 그룹, 컨트롤러, 충돌 행렬, 센서
